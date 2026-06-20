@@ -1,0 +1,655 @@
+!DOCTYPE html
+html lang=en
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleSDV FinConsultant Loan Dashboardtitle
+    
+    link href=httpsfonts.googleapis.comcss2family=Interwght@300;400;500;600;700&display=swap rel=stylesheet
+    link rel=stylesheet href=httpscdnjs.cloudflare.comajaxlibsfont-awesome6.4.0cssall.min.css
+
+    style
+        root {
+            --primary-blue #0A4B8F;
+            --primary-green #2E7D32;
+            --light-green #E8F5E9;
+            --light-blue #E3F2FD;
+            --dark-gray #1E293B;
+            --light-gray #F8FAFC;
+            --border-color #CBD5E1;
+            --text-main #334155;
+        }
+
+         {
+            box-sizing border-box;
+            margin 0;
+            padding 0;
+            font-family 'Inter', sans-serif;
+        }
+
+        body {
+            background-color #F1F5F9;
+            color var(--text-main);
+            display flex;
+            min-height 100vh;
+            width 100%;
+            overflow-x hidden;
+        }
+
+        aside {
+            width 280px;
+            min-width 280px;
+            max-width 280px;
+            background-color var(--dark-gray);
+            color white;
+            padding 24px 0;
+            display flex;
+            flex-direction column;
+            box-shadow 4px 0 10px rgba(0,0,0,0.1);
+            flex-shrink 0;
+        }
+
+        .sidebar-brand {
+            padding 0 24px 24px 24px;
+            border-bottom 1px solid #334155;
+            margin-bottom 24px;
+        }
+
+        .sidebar-brand h2 {
+            font-size 20px;
+            color #60A5FA;
+            font-weight 700;
+        }
+
+        .sidebar-brand span { color #4ADE80; }
+
+        .nav-links {
+            list-style none;
+            display flex;
+            flex-direction column;
+            gap 6px;
+        }
+
+        .nav-item {
+            padding 14px 24px;
+            cursor pointer;
+            display flex;
+            align-items center;
+            gap 14px;
+            font-weight 500;
+            transition all 0.2s ease;
+            color #94A3B8;
+        }
+
+        .nav-itemhover, .nav-item.active {
+            background-color #334155;
+            color white;
+            border-left 4px solid #4ADE80;
+        }
+
+        main {
+            flex 1;
+            padding 40px;
+            min-width 0;
+            display flex;
+            flex-direction column;
+        }
+
+        .header-title {
+            font-size 34px;
+            font-weight 700;
+            margin-bottom 12px;
+            letter-spacing -0.5px;
+        }
+
+        .text-blue { color var(--primary-blue); }
+        .text-green { color var(--primary-green); }
+
+        .about-box {
+            background linear-gradient(135deg, var(--light-blue), var(--light-green));
+            border-left 5px solid var(--primary-blue);
+            padding 20px 24px;
+            border-radius 8px;
+            margin-bottom 30px;
+            line-height 1.6;
+            font-size 15px;
+            font-weight 500;
+            box-shadow 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .upload-section {
+            background white;
+            padding 24px;
+            border-radius 12px;
+            box-shadow 0 4px 6px -1px rgb(0 0 0  0.05);
+            margin-bottom 35px;
+            display flex;
+            flex-wrap wrap;
+            align-items center;
+            justify-content space-between;
+            gap 20px;
+            border 1px solid #E2E8F0;
+        }
+
+        .cloud-sync-btn {
+            background-color var(--primary-blue);
+            color white;
+            padding 12px 24px;
+            border none;
+            border-radius 6px;
+            font-weight 600;
+            cursor pointer;
+            display inline-flex;
+            align-items center;
+            gap 8px;
+            transition opacity 0.2s;
+        }
+
+        .cloud-sync-btnhover { opacity 0.9; }
+
+        .status-badge {
+            padding 6px 14px;
+            border-radius 50px;
+            font-size 13px;
+            font-weight 600;
+            display inline-flex;
+            align-items center;
+            gap 6px;
+        }
+
+        .status-missing { background-color #FEE2E2; color #EF4444; }
+        .status-progress { background-color #FEF3C7; color #D97706; }
+        .status-ready { background-color var(--light-green); color var(--primary-green); }
+
+        .tab-panel { display none; width 100%; min-width 0; }
+        .tab-panel.active { display block; }
+
+        .search-container {
+            background white;
+            padding 20px;
+            border-radius 8px;
+            box-shadow 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom 25px;
+            display flex;
+            gap 15px;
+            align-items center;
+            border 1px solid #E2E8F0;
+            width 100%;
+        }
+
+        .form-control {
+            flex 1;
+            padding 12px 16px;
+            border 1px solid var(--border-color);
+            border-radius 6px;
+            font-size 15px;
+            outline none;
+            transition border 0.2s;
+            min-width 0;
+        }
+
+        .form-controlfocus { border-color var(--primary-blue); }
+
+        .btn-action {
+            background-color var(--primary-green);
+            color white;
+            padding 12px 24px;
+            border none;
+            border-radius 6px;
+            font-weight 600;
+            cursor pointer;
+            display inline-flex;
+            align-items center;
+            gap 8px;
+            white-space nowrap;
+            transition opacity 0.2s;
+        }
+
+        .btn-actionhover { opacity 0.9; }
+
+        .table-responsive {
+            overflow-x auto;
+            background white;
+            border-radius 8px;
+            box-shadow 0 4px 6px -1px rgb(0 0 0  0.05);
+            margin-top 15px;
+            max-height 550px;
+            overflow-y auto;
+            border 1px solid #E2E8F0;
+            width 100%;
+            min-width 0;
+        }
+
+        table { width 100%; border-collapse collapse; text-align left; font-size 14px; }
+        th { background-color var(--primary-blue); color white; padding 14px 18px; font-weight 600; position sticky; top 0; z-index 10; white-space nowrap; }
+        td { padding 14px 18px; border-bottom 1px solid #E2E8F0; color #475569; white-space nowrap; }
+        trnth-child(even) td { background-color var(--light-gray); }
+        trhover td { background-color #F1F5F9; }
+
+        .calc-grid {
+            display grid;
+            grid-template-columns repeat(auto-fit, minmax(220px, 1fr));
+            gap 20px;
+            background white;
+            padding 28px;
+            border-radius 8px;
+            box-shadow 0 1px 3px rgba(0,0,0,0.1);
+            border 1px solid #E2E8F0;
+            width 100%;
+        }
+
+        .form-group { display flex; flex-direction column; gap 8px; min-width 0; }
+        .form-group label { font-size 14px; font-weight 600; color #475569; }
+
+        .output-card-grid { display grid; grid-template-columns repeat(auto-fit, minmax(240px, 1fr)); gap 20px; margin-top 25px; width 100%; }
+        .metric-card {
+            background white;
+            padding 24px;
+            border-radius 8px;
+            border-top 5px solid var(--primary-blue);
+            box-shadow 0 4px 6px -1px rgb(0 0 0  0.05);
+            border-left 1px solid #E2E8F0; border-right 1px solid #E2E8F0; border-bottom 1px solid #E2E8F0;
+            min-width 0;
+        }
+
+        .metric-card.success { border-top-color var(--primary-green); }
+        .metric-card.danger { border-top-color #EF4444; }
+        .metric-label { font-size 13px; font-weight 600; color #64748B; text-transform uppercase; letter-spacing 0.5px; }
+        .metric-value { font-size 24px; font-weight 700; color var(--dark-gray); margin-top 8px; }
+
+        .alert-info-message {
+            padding 16px; background-color #EFF6FF; border 1px solid #BFDBFE; color #1E40AF;
+            border-radius 6px; margin-top 15px; font-size 14px; display flex; align-items center; gap 10px; width 100%;
+        }
+
+        @media (max-width 1024px) {
+            body { flex-direction column; }
+            aside { width 100%; min-width 100%; max-width 100%; height auto; }
+            main { padding 20px; }
+        }
+    style
+head
+body
+
+    aside
+        div class=sidebar-brand
+            h2SDV spanFinConsultantspanh2
+        div
+        ul class=nav-links
+            li class=nav-item active onclick=switchTab('dashboard', this)
+                i class=fa-solid fa-chart-piei Dashboard
+            li
+            li class=nav-item onclick=switchTab('dsacode', this)
+                i class=fa-solid fa-id-cardi DSA Code Lookup
+            li
+            li class=nav-item onclick=switchTab('emicalc', this)
+                i class=fa-solid fa-calculatori EMI Calculator
+            li
+            li class=nav-item onclick=switchTab('loaneligibility', this)
+                i class=fa-solid fa-check-doublei Loan Eligibility
+            li
+            li class=nav-item onclick=switchTab('category', this)
+                i class=fa-solid fa-buildingi Company Category
+            li
+            li class=nav-item onclick=switchTab('pincode', this)
+                i class=fa-solid fa-location-doti Pincode Directory
+            li
+            li class=nav-item onclick=switchTab('banker', this)
+                i class=fa-solid fa-user-tiei Banker Directory
+            li
+        ul
+    aside
+
+    main
+        h1 class=header-title
+            span class=text-blueSDV FinConsultantspan 
+            span class=text-greenLoan DashBoardspan
+        h1
+        
+        div class=about-box
+            i class=fa-solid fa-circle-info style=color var(--primary-blue); margin-right 5px;i
+            We have around 20 years of vintage in unsecured Business and Personal loans. We maintain a proud PAN India presence backed by a massive base.
+        div
+
+        div class=upload-section
+            div
+                h3 style=margin-bottom 4px; color var(--dark-gray);Live Cloud Sync Engineh3
+                p style=font-size 13px; color #64748B;Synchronize database arrays instantly from centralized Google Sheets ecosystem records.p
+            div
+            div style=display flex; align-items center; gap 15px; flex-wrap wrap;
+                div id=uploadStatus class=status-badge status-missing
+                    i class=fa-solid fa-cloud-arrow-downi Cloud Standby
+                div
+                button class=cloud-sync-btn onclick=syncFromGoogleSheets()
+                    i class=fa-solid fa-rotatei SYNC FROM GOOGLE LIVE CLOUD
+                button
+            div
+        div
+
+        div id=dashboard class=tab-panel active
+            h2 style=color var(--dark-gray); margin-bottom 8px;Welcome to your Operations Control Suiteh2
+            p style=color #475569; margin-bottom 25px;Select a functional routing portal from the sidebar navigator directory panel to get started.p
+            div class=output-card-grid
+                div class=metric-card
+                    div class=metric-labelSystem Architecturediv
+                    div class=metric-value style=font-size 16px; color var(--primary-blue); margin-top 10px;Google Apps Script Cloud Connecteddiv
+                div
+                div class=metric-card success
+                    div class=metric-labelTarget Footprintdiv
+                    div class=metric-value style=font-size 16px; color var(--primary-green); margin-top 10px;PAN India Integrated Bank Matricesdiv
+                div
+            div
+        div
+
+        div id=dsacode class=tab-panel
+            h2 style=color var(--dark-gray); margin-bottom 15px;SDV FinConsultant LLP - Master DSA Codesh2
+            div class=search-container
+                button class=btn-action onclick=renderDsaCodeTable()
+                    i class=fa-solid fa-table-listi Print All Code Mappings
+                button
+            div
+            div id=dsaOutput class=table-responsivediv
+        div
+
+        div id=emicalc class=tab-panel
+            h2 style=color var(--dark-gray); margin-bottom 15px;Strategic EMI Decisioning Engineh2
+            div class=calc-grid
+                div class=form-group
+                    labelPrincipal Loan Amount (₹)label
+                    input type=number id=calcAmount class=form-control value=500000
+                div
+                div class=form-group
+                    labelInterest Rate (% Per Annum)label
+                    input type=number step=0.01 id=calcRate class=form-control value=10.5
+                div
+                div class=form-group
+                    labelTenure (Total Months)label
+                    input type=number id=calcTenure class=form-control value=60
+                div
+                div class=form-group
+                    labelProcessing Fees & Expenses (₹)label
+                    input type=number id=calcFees class=form-control value=10000
+                div
+                div class=form-group style=justify-content flex-end;
+                    button class=btn-action onclick=executeEmiCalculation()
+                        i class=fa-solid fa-calculatori Calculate
+                    button
+                div
+            div
+            div class=output-card-grid
+                div class=metric-card
+                    div class=metric-labelMonthly EMI Obligationdiv
+                    div class=metric-value text-blue id=outEmi₹0.00div
+                div
+                div class=metric-card
+                    div class=metric-labelTotal Cumulative Obligationdiv
+                    div class=metric-value id=outTotalObligation₹0.00div
+                div
+                div class=metric-card success
+                    div class=metric-labelComprehensive Capital Costdiv
+                    div class=metric-value text-green id=outTotalInterest₹0.00div
+                div
+            div
+        div
+
+        div id=loaneligibility class=tab-panel
+            h2 style=color var(--dark-gray); margin-bottom 15px;Loan Eligibility Calculation Matrixh2
+            div class=calc-grid
+                div class=form-group
+                    labelNet Monthly Salary (₹)label
+                    input type=number id=leSalary class=form-control value=50000
+                div
+                div class=form-group
+                    labelCurrent Monthly Obligations (₹)label
+                    input type=number id=leObligation class=form-control value=10000
+                div
+                div class=form-group
+                    labelFOIR (%)label
+                    input type=number id=leFoir class=form-control value=50
+                div
+                div class=form-group
+                    labelTenure (Years)label
+                    input type=number id=leTenure class=form-control value=5
+                div
+                div class=form-group
+                    labelRate of Interest (ROI %)label
+                    input type=number step=0.01 id=leRoi class=form-control value=11
+                div
+                div class=form-group style=justify-content flex-end;
+                    button class=btn-action onclick=executeLoanEligibilityCalculations()
+                        i class=fa-solid fa-chart-linei Check Eligibility
+                    button
+                div
+            div
+            div class=output-card-grid
+                div class=metric-card id=cardEligibleEmi
+                    div class=metric-labelCalculated Eligible EMIdiv
+                    div class=metric-value text-blue id=outEligibleEmi₹0.00div
+                div
+                div class=metric-card success id=cardEligibleLoan
+                    div class=metric-labelMaximum Eligible Loan Amountdiv
+                    div class=metric-value text-green id=outEligibleLoan₹0.00div
+                div
+            div
+        div
+
+        div id=category class=tab-panel
+            h2 style=color var(--dark-gray); margin-bottom 15px;Bank Matrix Organization Categories (CAT1, CAT2, CAT3)h2
+            div class=search-container
+                input type=text id=catQuery class=form-control placeholder=Enter full or partial company search tracking parameters...
+                button class=btn-action onclick=searchCompanyCategories()
+                    i class=fa-solid fa-magnifying-glassi Filter Matrices
+                button
+            div
+            div id=categoryOutputdiv
+        div
+
+        div id=pincode class=tab-panel
+            h2 style=color var(--dark-gray); margin-bottom 15px;Bank Functional Operational Pincode Indexh2
+            div class=search-container
+                input type=text id=pinQuery class=form-control placeholder=Enter partial or full Area, City, State, or functional postal code...
+                button class=btn-action onclick=searchPincodeDatabase()
+                    i class=fa-solid fa-location-crosshairsi Query Pincodes
+                button
+            div
+            div id=pinOutput class=table-responsivediv
+        div
+
+        div id=banker class=tab-panel
+            h2 style=color var(--dark-gray); margin-bottom 15px;Strategic Regional Banking Relationship Directorsh2
+            div class=search-container
+                input type=text id=bankerQuery class=form-control placeholder=Query details by Region, Pincode, City, State, or Bank Name...
+                button class=btn-action onclick=searchBankerProfiles()
+                    i class=fa-solid fa-user-magnifying-glassi Pull Relationships
+                button
+            div
+            div id=bankerOutput class=table-responsivediv
+        div
+    main
+
+    script
+         PASTE YOUR GENERATED APPS SCRIPT URL HERE
+        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEFmhlmyoOiMsbgxAN3Hk_9phXZi3o2aClhDV3WdvlIbWKFmdY7u0Buw4xXrS9ijsS/exec";
+
+        let APP_WORKBOOK_DATASETS = { 
+            DSACODE null, CAT1 null, CAT2 null, CAT3 null, PIN null, BANKER null 
+        };
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-panel').forEach(panel = panel.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item = item.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (element) element.classList.add('active');
+        }
+
+         Auto-loads on launch
+        window.addEventListener('DOMContentLoaded', () = {
+            if(GOOGLE_APPS_SCRIPT_URL !== "https://script.google.com/macros/s/AKfycbzEFmhlmyoOiMsbgxAN3Hk_9phXZi3o2aClhDV3WdvlIbWKFmdY7u0Buw4xXrS9ijsS/exec") {
+                syncFromGoogleSheets();
+            }
+        });
+
+        function syncFromGoogleSheets() {
+            if(!GOOGLE_APPS_SCRIPT_URL  GOOGLE_APPS_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbzEFmhlmyoOiMsbgxAN3Hk_9phXZi3o2aClhDV3WdvlIbWKFmdY7u0Buw4xXrS9ijsS/exec") {
+                alert(Configuration Error Please update the GOOGLE_APPS_SCRIPT_URL value inside the script tag.);
+                return;
+            }
+
+            const statusBadge = document.getElementById('uploadStatus');
+            statusBadge.className = status-badge status-progress;
+            statusBadge.innerHTML = `i class=fa-solid fa-spinner fa-spini Syncing live records...`;
+
+            fetch(GOOGLE_APPS_SCRIPT_URL)
+                .then(response = response.json())
+                .then(cloudJSON = {
+                    Object.keys(APP_WORKBOOK_DATASETS).forEach(key = {
+                        if (cloudJSON[key]) {
+                            APP_WORKBOOK_DATASETS[key] = cloudJSON[key];
+                        }
+                    });
+                    statusBadge.className = status-badge status-ready;
+                    statusBadge.innerHTML = `i class=fa-solid fa-cloud-circle-checki Cloud Database Connected`;
+                })
+                .catch(err = {
+                    console.error(err);
+                    statusBadge.className = status-badge status-missing;
+                    statusBadge.innerHTML = `i class=fa-solid fa-circle-xmarki Connection Failed`;
+                    alert(Sync Error Unable to access secure data pipelines.);
+                });
+        }
+
+        function generateStructuredTableHtml(dataset, targetElementId) {
+            const targetElement = document.getElementById(targetElementId);
+            if (!dataset  dataset.length === 0) {
+                targetElement.innerHTML = `div class=alert-info-message style=background-color #FEF2F2; border-color #FECACA; color #DC2626;i class=fa-solid fa-triangle-exclamationi Zero matching data rows detected.div`;
+                return;
+            }
+
+            const columnHeaders = Object.keys(dataset[0]);
+            let htmlString = `tabletheadtr`;
+            columnHeaders.forEach(header = { htmlString += `th${header}th`; });
+            htmlString += `trtheadtbody`;
+
+            dataset.forEach(row = {
+                htmlString += `tr`;
+                columnHeaders.forEach(header = { 
+                    htmlString += `td title=${row[header] !== undefined  row[header]  ''}${row[header] !== undefined  row[header]  }td`; 
+                });
+                htmlString += `tr`;
+            });
+
+            htmlString += `tbodytable`;
+            targetElement.innerHTML = htmlString;
+        }
+
+        function verifyDataEngineActive(datasetKey) {
+            if (!APP_WORKBOOK_DATASETS[datasetKey]) { 
+                alert(`Operation Cancelled Please ensure the system cloud sync has fetched the '${datasetKey}' dataset.`); 
+                return false; 
+            }
+            return true;
+        }
+
+        function renderDsaCodeTable() { 
+            if (!verifyDataEngineActive('DSACODE')) return; 
+            generateStructuredTableHtml(APP_WORKBOOK_DATASETS.DSACODE, 'dsaOutput'); 
+        }
+
+        function executeEmiCalculation() {
+            const principalAmount = parseFloat(document.getElementById('calcAmount').value)  0;
+            const annualInterestRate = parseFloat(document.getElementById('calcRate').value)  0;
+            const absoluteTenureMonths = parseInt(document.getElementById('calcTenure').value)  0;
+            const upfrontFeesExpenses = parseFloat(document.getElementById('calcFees').value)  0;
+
+            if (principalAmount = 0  annualInterestRate = 0  absoluteTenureMonths = 0) { 
+                alert(Please input positive tracking values.); 
+                return; 
+            }
+
+            const monthlyInterestRateFactor = (annualInterestRate  12)  100;
+            const computedMonthlyEmi = (principalAmount  monthlyInterestRateFactor  Math.pow(1 + monthlyInterestRateFactor, absoluteTenureMonths))  (Math.pow(1 + monthlyInterestRateFactor, absoluteTenureMonths) - 1);
+            const grossSystemObligation = computedMonthlyEmi  absoluteTenureMonths;
+            const overallCapitalCostNet = grossSystemObligation - principalAmount + upfrontFeesExpenses;
+
+            document.getElementById('outEmi').innerText = ₹ + computedMonthlyEmi.toLocaleString('en-IN', { maximumFractionDigits 0 });
+            document.getElementById('outTotalObligation').innerText = ₹ + grossSystemObligation.toLocaleString('en-IN', { maximumFractionDigits 0 });
+            document.getElementById('outTotalInterest').innerText = ₹ + overallCapitalCostNet.toLocaleString('en-IN', { maximumFractionDigits 0 });
+        }
+
+        function executeLoanEligibilityCalculations() {
+            const monthlySalary = parseFloat(document.getElementById('leSalary').value)  0;
+            const runningObligations = parseFloat(document.getElementById('leObligation').value)  0;
+            const selectedFoirLimit = parseFloat(document.getElementById('leFoir').value)  0;
+            const targetTenureYears = parseFloat(document.getElementById('leTenure').value)  0;
+            const baseRateOfInterest = parseFloat(document.getElementById('leRoi').value)  0;
+
+            const verifiedEligibleEMI = ((monthlySalary  selectedFoirLimit)  100) - runningObligations;
+
+            if (verifiedEligibleEMI = 0) {
+                document.getElementById('cardEligibleEmi').className = metric-card danger;
+                document.getElementById('cardEligibleLoan').className = metric-card danger;
+                document.getElementById('outEligibleEmi').innerText = ₹0.00;
+                document.getElementById('outEligibleLoan').innerText = Limit Breached;
+                alert(FOIR boundary breach Obligations exceed computed frameworks.);
+                return;
+            }
+
+            const periodicMonthlyRate = baseRateOfInterest  12  100;
+            const compositeAggregateMonths = targetTenureYears  12;
+            const computedMaximumLoanCap = verifiedEligibleEMI  ((Math.pow(1 + periodicMonthlyRate, compositeAggregateMonths) - 1)  (periodicMonthlyRate  Math.pow(1 + periodicMonthlyRate, compositeAggregateMonths)));
+
+            document.getElementById('cardEligibleEmi').className = metric-card;
+            document.getElementById('cardEligibleLoan').className = metric-card success;
+            document.getElementById('outEligibleEmi').innerText = ₹ + verifiedEligibleEMI.toLocaleString('en-IN', { maximumFractionDigits 0 });
+            document.getElementById('outEligibleLoan').innerText = ₹ + computedMaximumLoanCap.toLocaleString('en-IN', { maximumFractionDigits 0 });
+        }
+
+        function searchCompanyCategories() {
+            const searchInputString = document.getElementById('catQuery').value.toLowerCase().trim();
+            if (!searchInputString) { alert(Please input target company name.); return; }
+
+            let combinedSearchResults = [];
+            const targetCategoryTabs = ['CAT1', 'CAT2', 'CAT3'];
+
+            targetCategoryTabs.forEach(categoryKey = {
+                if (APP_WORKBOOK_DATASETS[categoryKey]) {
+                    APP_WORKBOOK_DATASETS[categoryKey].forEach(rowObject = {
+                        let rowMatchFlag = false;
+                        const stringifiedRowValues = Object.values(rowObject).map(v = String(v).toLowerCase());
+                        for (let index = 0; index  stringifiedRowValues.length; index++) { 
+                            if (stringifiedRowValues[index].includes(searchInputString)) { rowMatchFlag = true; break; } 
+                        }
+                        if (rowMatchFlag) { combinedSearchResults.push({ Source Register categoryKey, ...rowObject }); }
+                    });
+                }
+            });
+
+            const parentWrapperNode = document.getElementById('categoryOutput');
+            parentWrapperNode.innerHTML = `div id=catTableWrapper class=table-responsivediv`;
+            generateStructuredTableHtml(combinedSearchResults, 'catTableWrapper');
+        }
+
+        function searchPincodeDatabase() {
+            if (!verifyDataEngineActive('PIN')) return;
+            const searchInputString = document.getElementById('pinQuery').value.toLowerCase().trim();
+            if (!searchInputString) { alert(Please target search keys.); return; }
+
+            const filteredRowItems = APP_WORKBOOK_DATASETS.PIN.filter(rowObject = { 
+                return Object.values(rowObject).some(cellValue = String(cellValue).toLowerCase().includes(searchInputString)); 
+            });
+            generateStructuredTableHtml(filteredRowItems, 'pinOutput');
+        }
+
+        function searchBankerProfiles() {
+            if (!verifyDataEngineActive('BANKER')) return;
+            const searchInputString = document.getElementById('bankerQuery').value.toLowerCase().trim();
+            if (!searchInputString) { alert(Please map parameters to extract values.); return; }
+
+            const filteredRowItems = APP_WORKBOOK_DATASETS.BANKER.filter(rowObject = { 
+                return Object.values(rowObject).some(cellValue = String(cellValue).toLowerCase().includes(searchInputString)); 
+            });
+            generateStructuredTableHtml(filteredRowItems, 'bankerOutput');
+        }
+    script
+body
+html
